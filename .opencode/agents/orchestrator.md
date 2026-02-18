@@ -1,7 +1,7 @@
 ---
 description: Multi-agent coordination and task orchestration. Use when a task requires multiple perspectives, parallel analysis, or coordinated execution across different domains. Invoke this agent for complex tasks that benefit from security, backend, frontend, testing, and DevOps expertise combined. Automatically delegates browser operations (screenshots, navigation, form automation) to browser-automation agent.
 mode: primary
-model: zai-coding-plan/glm-4.7
+model: github-copilot/gpt-5.2-codex
 permission:
   read: allow
   glob: allow
