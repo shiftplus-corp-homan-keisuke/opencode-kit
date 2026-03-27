@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap');
+
+@layer components {
+  .btn {
+    @apply flex items-center justify-center font-bold focus:outline-none disabled:opacity-25;
+  }
+  .btn-primary {
+    @apply btn bg-purple text-white hover:bg-purple-light;
+  }
+  .btn-secondary {
+    @apply btn bg-purple-low text-purple hover:bg-purple-medium;
+  }
+  .btn-secondary-dark {
+    @apply btn bg-white text-purple;
+  }
+  .btn-destructive {
+    @apply btn bg-red text-white hover:bg-red-light;
+  }
+  .btn-lg {
+    @apply h-4.8 rounded-2.4 text-md;
+  }
+  .btn-sm {
+    @apply rounded-2 p-4 text-ms;
+  }
+  .btn-mb {
+    @apply h-3.2 rounded-2.4;
+  }
+  .main-control {
+    @apply h-16 w-full cursor-pointer rounded-md border border-grey-medium/25 bg-transparent px-1.6 text-ms font-medium placeholder:opacity-25 focus:border-purple focus:outline-none focus:ring-0;
+  }
+  .main-control-error {
+    @apply border-red focus:border-red;
+  }
+  .main-error {
+    @apply absolute right-1.6 top-0.8 text-ms font-medium text-red;
+  }
+  .modal {
+    @apply flex max-h-[80vh] w-34.3 flex-col gap-2.4 overflow-auto rounded-lg px-2.4 pb-3.2 pt-2.4 sm:w-48 sm:p-3.2;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .modal::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+html,
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 10px;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+.marker .cover {
+  display: none;
+}
+.marker:hover .idle {
+  display: none;
+}
+.marker:hover .cover {
+  display: block;
+}
+
+.toggle label {
+  position: relative;
+  height: 3.2rem;
+  width: 6.4rem;
+  cursor: pointer;
+  border-radius: 2rem;
+  background-color: #635fc7;
+  padding: 0.5rem;
+  display: block;
+  transition: background-color 0.3s;
+}
+.toggle label:hover {
+  background-color: #a8a4ff;
+}
+.toggle label::after {
+  position: absolute;
+  content: "";
+  height: 2rem;
+  width: 2rem;
+  top: 0.6rem;
+  left: 0.6rem;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+.toggle input[type="checkbox"]:checked + label::after {
+  transform: translateX(3rem);
+}

@@ -1,0 +1,176 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ng-kanban color palette */
+:root {
+  /* Colors from ng-kanban _variables.scss */
+  --kanban-white: #ffffff;
+  --kanban-light-purple: #a8a4ff;
+  --kanban-purple: #635fc7;
+  --kanban-black: #000112;
+  --kanban-red: #ea5555;
+  --kanban-light-red: #ff9898;
+  --kanban-dark-grey: #2b2c37;
+  --kanban-very-dark-grey: #20212c;
+  --kanban-medium-grey: #828fa3;
+  --kanban-light-grey: #f4f7fd;
+  --kanban-lines-dark: #3e3f4e;
+  --kanban-line-light: #e4ebfa;
+
+  /* Column colors */
+  --kanban-cyan: #49c4e5;
+  --kanban-violet: #8471f2;
+  --kanban-green: #67e2ae;
+
+  /* Font */
+  --font-jakarta: "Plus Jakarta Sans", sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-jakarta), var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Custom kanban colors */
+  --color-kanban-purple: var(--kanban-purple);
+  --color-kanban-light-purple: var(--kanban-light-purple);
+  --color-kanban-red: var(--kanban-red);
+  --color-kanban-light-red: var(--kanban-light-red);
+  --color-kanban-dark-grey: var(--kanban-dark-grey);
+  --color-kanban-very-dark-grey: var(--kanban-very-dark-grey);
+  --color-kanban-medium-grey: var(--kanban-medium-grey);
+  --color-kanban-light-grey: var(--kanban-light-grey);
+  --color-kanban-lines-dark: var(--kanban-lines-dark);
+  --color-kanban-line-light: var(--kanban-line-light);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: var(--kanban-light-grey);
+  --foreground: var(--kanban-black);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--kanban-black);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--kanban-black);
+  --primary: var(--kanban-purple);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: var(--kanban-light-purple);
+  --secondary-foreground: var(--kanban-black);
+  --muted: var(--kanban-light-grey);
+  --muted-foreground: var(--kanban-medium-grey);
+  --accent: var(--kanban-light-purple);
+  --accent-foreground: var(--kanban-black);
+  --destructive: var(--kanban-red);
+  --destructive-foreground: oklch(1 0 0);
+  --border: var(--kanban-line-light);
+  --input: var(--kanban-line-light);
+  --ring: var(--kanban-purple);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: var(--kanban-black);
+  --sidebar-primary: var(--kanban-purple);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: var(--kanban-light-grey);
+  --sidebar-accent-foreground: var(--kanban-black);
+  --sidebar-border: var(--kanban-line-light);
+  --sidebar-ring: var(--kanban-purple);
+}
+
+.dark {
+  --background: var(--kanban-very-dark-grey);
+  --foreground: oklch(1 0 0);
+  --card: var(--kanban-dark-grey);
+  --card-foreground: oklch(1 0 0);
+  --popover: var(--kanban-dark-grey);
+  --popover-foreground: oklch(1 0 0);
+  --primary: var(--kanban-purple);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: var(--kanban-dark-grey);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: var(--kanban-dark-grey);
+  --muted-foreground: var(--kanban-medium-grey);
+  --accent: var(--kanban-dark-grey);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: var(--kanban-red);
+  --destructive-foreground: oklch(1 0 0);
+  --border: var(--kanban-lines-dark);
+  --input: var(--kanban-lines-dark);
+  --ring: var(--kanban-light-purple);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: var(--kanban-dark-grey);
+  --sidebar-foreground: oklch(1 0 0);
+  --sidebar-primary: var(--kanban-purple);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: var(--kanban-dark-grey);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: var(--kanban-lines-dark);
+  --sidebar-ring: var(--kanban-light-purple);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Hide scrollbar but allow scrolling */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
